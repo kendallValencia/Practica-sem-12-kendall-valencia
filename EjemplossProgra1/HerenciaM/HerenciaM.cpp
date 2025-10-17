@@ -13,14 +13,54 @@
 int main()
 {
 
+    int interruptor = 1;
+    int num;
+    string op;
+    int variable_buscar;
+    int cuenta = 0;
+
     ListaEnlazada lista;
-    lista.Insertar(20);
-    lista.Insertar(10);
-    lista.Insertar(8);
-    lista.Insertar(7);
-    lista.Insertar(30);
+
+
+    while (interruptor) {
+
+        cout << "ingrese un numero: " << endl;
+        cin >> num;
+        lista.Insertar(num);
+
+        cout << "desea continuar?: " << "\n";
+        cin >> op;
+
+        interruptor = (op == "no") ? 0 : 1;
+
+        cuenta++;
+
+    }
+
 
     lista.Mostrar();
+
+
+    int numero;
+    cout << "Introduce un numero a buscar: ";
+    cin >> numero;
+
+    int posicion = lista.Buscar(numero);
+    if (posicion != -1)
+    {
+        cout << "El numero " << numero << " se encuentra en la posicion " << posicion << endl;
+    }
+    else
+    {
+        cout << "El numero " << numero << " no se encuentra en la lista." << endl;
+    }
+
+    int eliminar;
+    cout << "Introduce un numero a eliminar: ";
+    cin >> eliminar;
+    lista.Eliminar(eliminar);
+
+
     /*int i = 10;
     int* x = &i;
 
